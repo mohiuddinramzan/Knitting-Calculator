@@ -1,0 +1,340 @@
+/* ---------------------------------------------------------
+   Knitting Machine Calculator
+   Palette: brass / indigo blueprint, textile-industry mood
+--------------------------------------------------------- */
+
+:root{
+  --ink:        #EDE6DA;
+  --ink-dim:    #A9AFBC;
+  --bg:         #161C26;
+  --bg-panel:   #1D2531;
+  --bg-raised:  #232D3B;
+  --line:       #2B3546;
+  --brass:      #C98A3E;
+  --brass-soft: #E0AE6F;
+  --teal:       #3E9E96;
+  --danger:     #D9694F;
+
+  --font-display: "Space Grotesk", "Noto Sans Bengali", "Segoe UI", sans-serif;
+  --font-body:    "Noto Sans Bengali", "Hind Siliguri", "Segoe UI", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body{
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  background-attachment: fixed;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+.app{
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding: 10px 4px 22px;
+}
+
+.topbar__mark{
+  position:relative;
+  width:52px; height:52px;
+  flex: 0 0 auto;
+  border-radius:50%;
+  border: 2px solid var(--brass);
+  display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(circle at 35% 30%, #2A3548, var(--bg-panel));
+}
+
+.topbar__ring{
+  position:absolute;
+  inset: 6px;
+  border-radius:50%;
+  border: 1px dashed var(--line);
+}
+
+.topbar__label{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--brass-soft);
+  font-weight: 700;
+}
+
+.topbar__text h1{
+  margin:0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+.topbar__text p{
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+/* ---------- Tracker (numbered formula nav) ---------- */
+
+.tracker{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding: 4px 2px 16px;
+  scrollbar-width:none;
+}
+.tracker::-webkit-scrollbar{ display:none; }
+
+.tracker__item{
+  flex: 0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  font-size: 12.5px;
+  cursor:pointer;
+  transition: border-color .15s, color .15s, background .15s;
+  white-space:nowrap;
+}
+
+.tracker__item span.n{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass-soft);
+  border: 1px solid var(--line);
+  border-radius:50%;
+  width:18px; height:18px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.tracker__item.active{
+  color: var(--ink);
+  border-color: var(--brass);
+  background: var(--bg-raised);
+}
+.tracker__item.active span.n{
+  background: var(--brass);
+  color: #1B1305;
+  border-color: var(--brass);
+}
+
+/* ---------- Stage / active card ---------- */
+
+.stage{ flex:1; }
+
+.card{
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 18px 22px;
+  animation: rise .18s ease-out;
+}
+
+@keyframes rise{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.card__eyebrow{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass-soft);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.card__title{
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card__meaning{
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--ink-dim);
+  line-height: 1.55;
+}
+
+.formula-plate{
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--teal);
+  letter-spacing: 0.3px;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.field{
+  margin-bottom: 12px;
+}
+
+.field label{
+  display:block;
+  font-size: 12.5px;
+  color: var(--ink-dim);
+  margin-bottom: 5px;
+}
+
+.field .input-row{
+  display:flex;
+  align-items:stretch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow:hidden;
+  background: var(--bg);
+}
+
+.field input[type=number]{
+  flex:1;
+  min-width:0;
+  border:none;
+  outline:none;
+  background:transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  padding: 11px 12px;
+}
+
+.field .unit{
+  display:flex;
+  align-items:center;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  background: var(--bg-raised);
+  border-left: 1px solid var(--line);
+  font-family: var(--font-mono);
+}
+
+.result{
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(201,138,62,0.14), rgba(62,158,150,0.10));
+  border: 1px solid var(--brass);
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.result__label{
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+.result__value{
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brass-soft);
+}
+
+.result__value.empty{
+  color: var(--ink-dim);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.result__unit{
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin-left: 4px;
+}
+
+/* gauge dial signature element (only on gauge card) */
+
+.dial-wrap{
+  display:flex;
+  justify-content:center;
+  margin: 4px 0 18px;
+}
+
+.dial{
+  width: 150px;
+  height: 150px;
+}
+
+.dial__ticks line{
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.dial__needle{
+  transform-origin: 75px 75px;
+  transition: transform .25s ease-out;
+}
+
+.dial__value{
+  font-family: var(--font-mono);
+  font-size: 20px;
+  fill: var(--brass-soft);
+  font-weight: 700;
+}
+
+.dial__caption{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--ink-dim);
+  letter-spacing: 1px;
+}
+
+.example-note{
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+  line-height: 1.6;
+}
+
+.example-note b{ color: var(--ink); }
+
+.foot{
+  text-align:center;
+  padding-top: 24px;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 380px){
+  .card__title{ font-size: 18px; }
+  .result__value{ font-size: 20px; }
+}

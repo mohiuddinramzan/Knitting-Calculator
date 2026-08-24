@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Knitting Machine Calculator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar__mark">
+      <span class="topbar__ring"></span>
+      <span class="topbar__label">KM</span>
+    </div>
+    <div class="topbar__text">
+      <h1>Knitting Machine Calculator</h1>
+      <p>১০টি সূত্র · গেজ থেকে ফেব্রিক ওজন পর্যন্ত</p>
+    </div>
+  </header>
+
+  <nav class="tracker" id="tracker">
+    <!-- filled by JS -->
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- active formula card injected here -->
+  </main>
+
+  <footer class="foot">
+    <span>সূত্র অনুযায়ী হিসাব · অফলাইনে কাজ করে</span>
+  </footer>
+
+</div>
+
+<script src="js/formulas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
