@@ -1,0 +1,29 @@
+{
+  "name": "knitting-calculator",
+  "version": "1.0.0",
+  "description": "Knitting Machine এর ১০টি গুরুত্বপূর্ণ সূত্র নিয়ে তৈরি একটি অফলাইন ক্যালকুলেটর অ্যাপ। Plain HTML + CSS + JavaScript — কোনো বিল্ড টুল লাগে না, তাই Capacitor দিয়ে সরাসরি নেটিভ Android অ্যাপে রূপান্তর করা যায়।",
+  "main": "index.js",
+  "scripts": {
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohiuddinramzan/Knitting-Calculator.git"
+  },
+  "keywords": ["knitting", "calculator", "capacitor", "android"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mohiuddinramzan/Knitting-Calculator/issues"
+  },
+  "homepage": "https://github.com/mohiuddinramzan/Knitting-Calculator#readme",
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
